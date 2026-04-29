@@ -1,0 +1,14 @@
+name: booking-field-app
+services:
+  field-service:
+    container_name: field-service
+    platform: linux/amd64
+    # harus ada tag nya
+    # image: shiranaizo/user-service:1 //pas sudah pake jenskin baru di gunakan
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
